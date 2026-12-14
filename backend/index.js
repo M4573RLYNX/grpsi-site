@@ -77,13 +77,19 @@ const writeDB = async (data) => {
     }
 };
 
+// Sites allowed to call this API from the browser. Add more without a code change
+// via the ALLOWED_ORIGINS env var (comma-separated, e.g. "https://staging.grpsi.com").
+const ALLOWED_ORIGINS = [
+    'https://grpsi.com',
+    'https://www.grpsi.com',
+    'https://grpsi-site.vercel.app',
+    'http://localhost:3000',
+    'http://localhost:5000',
+    ...(process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean),
+];
+
 app.use(cors({
-    origin: [
-        'https://grpsi-site.vercel.app', 
-        'https://grpsi-site.vercel.app/',
-        'http://localhost:3000',
-        'http://localhost:5000'
-    ],
+    origin: ALLOWED_ORIGINS,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
