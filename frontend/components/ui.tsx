@@ -12,8 +12,6 @@ export const cn = (...classes: (string | false | null | undefined)[]) => classes
 /** Keyboard focus ring; pair with a `focus-visible:ring-{color}` class. */
 export const focusRing = "focus-visible:outline-none focus-visible:ring-2";
 
-/** tel: link from a display phone number, e.g. "+677 24567" → "tel:+67724567". */
-export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 /* ---------- Surfaces ---------- */
 

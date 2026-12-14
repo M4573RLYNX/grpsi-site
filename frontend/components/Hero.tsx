@@ -22,8 +22,8 @@ export default function Hero({ hero }: { hero: HomeContent["hero"] }) {
     return (
         <section className="relative isolate min-h-[92svh] flex items-end overflow-hidden bg-grpsi-blue">
             <SafeImage src={hero.backgroundImage} alt="" sizes="100vw" priority className="-z-20" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-grpsi-blue via-grpsi-blue/60 to-grpsi-blue/30" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-grpsi-blue/70 to-transparent" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-grpsi-blue/80 via-grpsi-blue/30 to-grpsi-blue/15" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-grpsi-blue/40 to-transparent" />
 
             <Container className="pt-36 pb-28 sm:pb-36">
                 <div className="max-w-3xl">

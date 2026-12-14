@@ -59,7 +59,7 @@ export default async function HomePage() {
                 <section className="py-16 sm:py-20">
                     <Container>
                         <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-                            <SectionHeading eyebrow="What we do" title="Integrated services for the archipelago" />
+                            <SectionHeading eyebrow="What we do" title="Connecting People, Projects & Services" />
                             <Button href="/services" variant="secondary" className="shrink-0">
                                 All services
                                 <ArrowRight className="w-4 h-4" aria-hidden />

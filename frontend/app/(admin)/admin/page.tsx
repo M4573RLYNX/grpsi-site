@@ -594,6 +594,7 @@ function AdminEditor() {
                                                     <option>Engineering</option>
                                                     <option>Logistics</option>
                                                     <option>Fuel</option>
+                                                    <option>Civil</option>
                                                 </select>
                                             </Field>
                                             <Field label="URL slug" icon={Link2} hint={project.slug ? `/projects/${project.slug}` : undefined} className="lg:col-span-2">

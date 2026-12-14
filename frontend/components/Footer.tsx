@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin } from "lucide-react";
 import type { FooterContent } from "@/lib/types";
 import { COMPANY_NAME } from "@/lib/company";
 import { resolveIcon } from "./icons";
-import { Container, Eyebrow, cn, focusRing, telHref } from "./ui";
+import { Container, Eyebrow, cn, focusRing } from "./ui";
 
 const LINKS = [
     { label: "About", href: "/about" },
@@ -68,14 +68,6 @@ export default function Footer({ footer }: { footer: FooterContent }) {
                                     <li className="flex gap-3">
                                         <MapPin className="w-5 h-5 text-grpsi-gold shrink-0" aria-hidden />
                                         <span>{footer.address}</span>
-                                    </li>
-                                )}
-                                {footer.phone && (
-                                    <li>
-                                        <a href={telHref(footer.phone)} className="flex gap-3 hover:text-grpsi-gold transition-colors">
-                                            <Phone className="w-5 h-5 text-grpsi-gold shrink-0" aria-hidden />
-                                            {footer.phone}
-                                        </a>
                                     </li>
                                 )}
                                 {footer.email && (

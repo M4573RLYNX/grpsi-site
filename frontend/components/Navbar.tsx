@@ -126,7 +126,7 @@ export default function Navbar() {
                                 : "bg-grpsi-blue text-white hover:bg-grpsi-blue-light focus-visible:ring-grpsi-blue",
                         )}
                     >
-                        Get a quote
+                        Contact us
                         <ArrowRight className="w-4 h-4" aria-hidden />
                     </Link>
                 </div>
@@ -180,7 +180,7 @@ export default function Navbar() {
                         onClick={() => setOpen(false)}
                         className="mt-2 flex items-center justify-center gap-2 min-h-12 rounded-2xl bg-grpsi-gold text-grpsi-blue font-semibold"
                     >
-                        Get a quote
+                        Contact us
                         <ArrowRight className="w-4 h-4" aria-hidden />
                     </Link>
                 </div>

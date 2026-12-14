@@ -1,6 +1,6 @@
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { HomeContent } from "@/lib/types";
-import { Button, Container, SectionHeading, telHref } from "./ui";
+import { Button, Container, SectionHeading } from "./ui";
 
 /** Navy call-to-action panel used at the bottom of most pages. */
 export default function CtaBand({ cta }: { cta: HomeContent["cta"] }) {
@@ -17,12 +17,6 @@ export default function CtaBand({ cta }: { cta: HomeContent["cta"] }) {
                                 Contact us
                                 <ArrowRight className="w-4 h-4" aria-hidden />
                             </Button>
-                            {cta.phone && (
-                                <Button href={telHref(cta.phone)} variant="ghostOnDark" size="lg">
-                                    <Phone className="w-4 h-4" aria-hidden />
-                                    {cta.phone}
-                                </Button>
-                            )}
                         </div>
                     </div>
                 </div>

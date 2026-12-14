@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { getContent } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
-import { Container, IconBadge, PageHeader, cn, focusRing, surface, telHref } from "@/components/ui";
+import { Container, IconBadge, PageHeader, cn, focusRing, surface } from "@/components/ui";
 
 export const metadata: Metadata = {
     title: "Contact",
@@ -14,10 +14,9 @@ export default async function ContactPage() {
     const { footer } = await getContent();
 
     const details = [
-        footer.phone && { label: "Call us", value: footer.phone, href: telHref(footer.phone), icon: Phone },
         footer.email && { label: "Email us", value: footer.email, href: `mailto:${footer.email}`, icon: Mail },
         footer.address && { label: "Visit us", value: footer.address, icon: MapPin },
-    ].filter(Boolean) as { label: string; value: string; href?: string; icon: typeof Phone }[];
+    ].filter(Boolean) as { label: string; value: string; href?: string; icon: typeof Mail }[];
 
     return (
         <>
