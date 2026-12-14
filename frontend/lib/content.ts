@@ -11,6 +11,7 @@
 import { cache } from "react";
 import { apiUrl } from "./api-url";
 import { withCompanyDefaults } from "./company";
+import { resolveHeroSlides } from "./hero-slides";
 import type { AboutContent, FooterContent, HomeContent, Project, ResolvedProject, SiteContent } from "./types";
 
 export const CONTENT_TAG = "content";
@@ -28,6 +29,7 @@ const FALLBACK_CONTENT: {
             highlight: "Associates",
             subtitle: "Maritime logistics, engineering and fuel distribution across the Solomon Islands.",
             backgroundImage: "/images/cover.jpeg",
+            slides: [],
             establishedText: "",
             buttons: {
                 primary: { label: "Our services", link: "/services" },
@@ -67,10 +69,11 @@ function normalize(raw: unknown): SiteContent {
     const home = obj(data.home);
     const about = obj(data.about);
     const F = FALLBACK_CONTENT;
+    const hero = { ...F.home.hero, ...obj(home.hero) };
     return {
         home: {
             ...(home as Pick<HomeContent, "aboutPhoto">),
-            hero: { ...F.home.hero, ...obj(home.hero), buttons: { ...F.home.hero.buttons, ...obj(obj(home.hero).buttons) } },
+            hero: { ...hero, slides: resolveHeroSlides(hero).filter((s) => s.src), buttons: { ...F.home.hero.buttons, ...obj(hero.buttons) } },
             cta: { ...F.home.cta, ...obj(home.cta) },
         },
         about: { ...F.about, ...(about as unknown as AboutContent), stats: { ...F.about.stats, ...obj(about.stats) } },

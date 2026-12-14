@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { HomeContent } from "@/lib/types";
-import SafeImage from "./SafeImage";
+import HeroSlideshow from "./HeroSlideshow";
 import { Button, Container } from "./ui";
 
 /** Wraps the first occurrence of `highlight` in the title with an accent span. */
@@ -21,7 +21,7 @@ export default function Hero({ hero }: { hero: HomeContent["hero"] }) {
 
     return (
         <section className="relative isolate min-h-[92svh] flex items-end overflow-hidden bg-grpsi-blue">
-            <SafeImage src={hero.backgroundImage} alt="" sizes="100vw" priority className="-z-20" />
+            <HeroSlideshow slides={hero.slides} />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-grpsi-blue/80 via-grpsi-blue/30 to-grpsi-blue/15" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-grpsi-blue/40 to-transparent" />
 

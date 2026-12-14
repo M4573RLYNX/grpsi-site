@@ -26,7 +26,10 @@ export interface HomeContent {
         title: string;
         highlight: string;
         subtitle: string;
+        /** Legacy single background; used as the only slide when `slides` is empty. */
         backgroundImage: string;
+        /** Hero slideshow images, in order. Resolved by lib/hero-slides.ts. */
+        slides: PhotoItem[];
         establishedText: string;
         buttons: { primary: LinkButton; secondary: LinkButton };
     };

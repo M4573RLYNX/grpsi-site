@@ -12,6 +12,7 @@ import {
     ExternalLink, X, Layers, Share2, Save, Plus, BadgeInfo, UserRound, ShieldCheck, Images, Heading,
     ListChecks, Wrench, Handshake, Building2,
 } from "lucide-react";
+import { resolveHeroSlides } from "@/lib/hero-slides";
 import { AddButton, Field, IconButton, ImageUploader, SectionCard, TextArea, TextInput, inputCls } from "./_components/fields";
 import {
     EquipmentGroupsEditor, FactsEditor, IconCardsEditor, PeopleEditor, PhotoEditor, PhotoListEditor, StringListEditor,
@@ -259,12 +260,19 @@ function AdminEditor() {
                         <Field label="Subtitle">
                             <TextArea value={content.home.hero?.subtitle} onChange={(e) => updateDeep(["home", "hero", "subtitle"], e.target.value)} />
                         </Field>
-                        <ImageUploader
-                            label="Background image"
-                            currentUrl={content.home.hero?.backgroundImage}
-                            onUpload={(url) => updateDeep(["home", "hero", "backgroundImage"], url)}
-                            onError={showError}
-                        />
+                        <div className="space-y-2">
+                            <span className="block text-xs font-semibold text-slate-600">Slideshow images</span>
+                            <PhotoListEditor
+                                photos={resolveHeroSlides(content.home.hero)}
+                                onChange={(slides) => {
+                                    updateDeep(["home", "hero", "slides"], slides);
+                                    // Keep the legacy single image in step so removing every slide really clears the hero.
+                                    updateDeep(["home", "hero", "backgroundImage"], slides[0]?.src ?? "");
+                                }}
+                                onError={showError}
+                                hint="Images crossfade in this order every 6 seconds. Add two or more for a slideshow."
+                            />
+                        </div>
                     </SectionCard>
 
                     <SectionCard icon={MousePointerClick} title="Hero buttons">
